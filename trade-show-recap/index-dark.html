@@ -381,6 +381,28 @@
 
     footer { background: #0d0e10; }
     footer .shell { color: #8f949d; }
+
+    /* ===== region photos: equal-size prints, loosely overlapped ===== */
+    .collage { position: relative; margin-top: 26px; aspect-ratio: var(--ar); }
+    .pc {
+      position: absolute; left: var(--x); top: var(--y); width: var(--w); margin: 0; z-index: var(--z, 1);
+      transform: rotate(var(--r, 0deg)); transition: transform .35s ease;
+    }
+    .pc:hover { transform: rotate(0deg) scale(1.03); z-index: 9; }
+    .print {
+      background: #fff; padding: 9px 9px 0; border-radius: 2px;
+      box-shadow: 0 12px 26px rgba(10, 33, 72, .16), 0 2px 5px rgba(10, 33, 72, .12);
+    }
+    .print img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; }
+    .print figcaption { padding: 9px 2px 11px; color: #33475b; font-size: 1rem; font-weight: 500; line-height: 1.3; }
+    @media (prefers-reduced-motion: reduce) { .pc { transition: none; } }
+    @media (max-width: 639px) {
+      .collage { aspect-ratio: var(--ar-sm); margin-top: 22px; }
+      .pc { left: var(--xs); top: var(--ys); width: var(--ws); }
+      .print { padding: 7px 7px 0; }
+      .print figcaption { padding: 7px 1px 9px; font-size: .875rem; }
+      .collage .pc:nth-child(3), .collage .pc:nth-child(2):last-child { z-index: 0; }
+    }
   </style>
 </head>
 <body>
@@ -435,13 +457,13 @@
           <p class="cities">Las Vegas · Mexico City · Vancouver · Laval · Toronto</p>
           <p class="lead">Natural language search: the most-tried feature at our booth.</p>
           <p class="support">Visitors typed everyday phrases like "people carrying knives" and quickly found the matching footage.</p>
-          <div class="photos">
-            <figure>
-              <img src="assets/americas-las-vegas.jpg" srcset="assets/americas-las-vegas.jpg 1x, assets/americas-las-vegas@2x.jpg 2x" width="290" height="218" alt="Visitors at the GeoVision demo wall at ISC West in Las Vegas" loading="lazy">
+          <div class="collage" style="--ar:2.12;--ar-sm:.9">
+            <figure class="pc print" style="--x:2%;--y:3%;--w:46%;--r:-2deg;--z:1;--xs:0%;--ys:0%;--ws:62%">
+              <img src="assets/americas-las-vegas-crowd.jpg" srcset="assets/americas-las-vegas-crowd.jpg 1x, assets/americas-las-vegas-crowd@2x.jpg 2x" width="440" height="330" alt="Visitors crowding the GeoVision booth at ISC West in Las Vegas" loading="lazy">
               <figcaption>Las Vegas, USA</figcaption>
             </figure>
-            <figure>
-              <img src="assets/americas-mexico-city.jpg" srcset="assets/americas-mexico-city.jpg 1x, assets/americas-mexico-city@2x.jpg 2x" width="290" height="218" alt="A visitor talking with the GeoVision team at Expo Seguridad in Mexico City" loading="lazy">
+            <figure class="pc print" style="--x:50%;--y:11%;--w:46%;--r:2.5deg;--z:2;--xs:38%;--ys:43%;--ws:62%">
+              <img src="assets/americas-mexico-city-43.jpg" srcset="assets/americas-mexico-city-43.jpg 1x, assets/americas-mexico-city-43@2x.jpg 2x" width="340" height="255" alt="A visitor talking with the GeoVision team at Expo Seguridad in Mexico City" loading="lazy">
               <figcaption>Mexico City, Mexico</figcaption>
             </figure>
           </div>
@@ -452,14 +474,18 @@
           <p class="cities">London · Bologna · Paris</p>
           <p class="lead">From field operations to centralized control.</p>
           <p class="support">Visitors saw body-worn cameras send SOS alerts and talk live with the control room, while GV-Control Center brought every site into one view.</p>
-          <div class="photos">
-            <figure>
+          <div class="collage" style="--ar:2.52;--ar-sm:.86">
+            <figure class="pc print" style="--x:1%;--y:5%;--w:36%;--r:-3deg;--z:1;--xs:0%;--ys:0%;--ws:54%">
+              <img src="assets/europe-london-43.jpg" srcset="assets/europe-london-43.jpg 1x, assets/europe-london-43@2x.jpg 2x" width="340" height="255" alt="Visitors at the GeoVision booth at International Security Expo in London" loading="lazy">
+              <figcaption>London, UK</figcaption>
+            </figure>
+            <figure class="pc print" style="--x:32%;--y:13%;--w:36%;--r:2deg;--z:2;--xs:46%;--ys:10%;--ws:54%">
+              <img src="assets/europe-paris-wall.jpg" srcset="assets/europe-paris-wall.jpg 1x, assets/europe-paris-wall@2x.jpg 2x" width="380" height="285" alt="Visitors pointing at the camera wall at the GeoVision booth in Paris" loading="lazy">
+              <figcaption>Paris, France</figcaption>
+            </figure>
+            <figure class="pc print" style="--x:63%;--y:1%;--w:36%;--r:-1.5deg;--z:3;--xs:22%;--ys:48%;--ws:54%">
               <img src="assets/europe-bologna.jpg" srcset="assets/europe-bologna.jpg 1x, assets/europe-bologna@2x.jpg 2x" width="290" height="218" alt="Visitors in discussion at the GeoVision partner booth at SAIE in Bologna" loading="lazy">
               <figcaption>Bologna, Italy</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/europe-paris.jpg" srcset="assets/europe-paris.jpg 1x, assets/europe-paris@2x.jpg 2x" width="290" height="218" alt="The GeoVision booth at Expoprotection in Paris" loading="lazy">
-              <figcaption>Paris, France</figcaption>
             </figure>
           </div>
         </article>
@@ -469,6 +495,20 @@
           <p class="cities">Manila · Taipei · Sydney</p>
           <p class="lead">Manage every site from anywhere.</p>
           <p class="support">We showed how GV-Cloud brings video, access control, and secure remote access together in one cloud platform.</p>
+          <div class="collage" style="--ar:2.52;--ar-sm:.86">
+            <figure class="pc print" style="--x:1%;--y:5%;--w:36%;--r:-3deg;--z:1;--xs:0%;--ys:0%;--ws:54%">
+              <img src="assets/apac-sydney-43.jpg" srcset="assets/apac-sydney-43.jpg 1x, assets/apac-sydney-43@2x.jpg 2x" width="340" height="255" alt="Visitors trying GV-Access Control at the GeoVision booth in Sydney" loading="lazy">
+              <figcaption>Sydney, Australia</figcaption>
+            </figure>
+            <figure class="pc print" style="--x:32%;--y:13%;--w:36%;--r:2deg;--z:2;--xs:46%;--ys:10%;--ws:54%">
+              <img src="assets/apac-manila.jpg" srcset="assets/apac-manila.jpg 1x, assets/apac-manila@2x.jpg 2x" width="380" height="285" alt="Partners attending the GeoVision event in Manila" loading="lazy">
+              <figcaption>Manila, Philippines</figcaption>
+            </figure>
+            <figure class="pc print" style="--x:63%;--y:1%;--w:36%;--r:-1.5deg;--z:3;--xs:22%;--ys:48%;--ws:54%">
+              <img src="assets/apac-gv-cloud.jpg" srcset="assets/apac-gv-cloud.jpg 1x, assets/apac-gv-cloud@2x.jpg 2x" width="340" height="255" alt="GV-Cloud running on screen at the GeoVision booth in Sydney" loading="lazy">
+              <figcaption>GV-Cloud, Sydney</figcaption>
+            </figure>
+          </div>
         </article>
       </div>
     </section>
