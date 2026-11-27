@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GV-VPN | Open Ports Are Convenient. But You Know They're a Risk.</title>
+  <meta name="description" content="If you work with GeoVision systems, GV-VPN gives you another way to connect, without leaving the VMS open to the internet.">
+  <meta property="og:title" content="Open Ports Are Convenient. But You Know They're a Risk.">
+  <meta property="og:description" content="GV-VPN: a private network for a safer connection to your GeoVision system.">
+  <meta property="og:image" content="assets/hero-gv-vpn.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* GeoVision brand colors (ISC West booth / GV-Cloud poster) */
+      --blue: #005099;
+      --blue-deep: #003a72;
+      --navy: #062748;
+      --cyan: #00a1ec;
+      --cyan-soft: #a3dcf7;
+      --tint: #e8f5fd;
+      --ink: #14202e;
+      --muted: #56677b;
+      --page: #f2f5f9;
+      --white: #fff;
+      --line: #d9e2ec;
+      --warn: #d9641e;
+      --warn-tint: #fdf1ea;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font-family: "Inter", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    h1, h2, h3, p, figure { margin: 0; }
+    a { color: inherit; }
+    .nw { white-space: nowrap; }
+    .hl { color: var(--blue); font-weight: 600; }
+
+    .shell { width: min(calc(100% - 48px), 760px); margin: 0 auto; }
+
+    /* Brand bar */
+    .brand-bar { padding: 14px 0; background: var(--white); }
+    .brand-logo { width: 148px; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 56px 0 0;
+      color: var(--white);
+      background: linear-gradient(160deg, var(--navy) 0%, var(--blue-deep) 55%, var(--blue) 100%);
+      border-bottom: 6px solid var(--cyan);
+    }
+    .hero__copy { position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 22px;
+      padding: 7px 14px;
+      color: var(--cyan-soft);
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .04em;
+    }
+    h1 {
+      margin-bottom: 22px;
+      font-size: clamp(36px, 5.2vw, 48px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -.03em;
+      text-wrap: balance;
+    }
+    h1 em { display: block; color: var(--cyan); font-style: normal; }
+    .hero__lead { max-width: 440px; color: #d3e3f3; font-size: 17px; line-height: 1.7; }
+    .hero__lead strong { color: var(--white); font-weight: 600; }
+    /* Illustration is cropped below the laptop and pulled up beside the lead copy,
+       so the hero stays short. Percentages scale with the shell width. */
+    .hero__visual {
+      position: relative;
+      margin-top: -21%;
+      aspect-ratio: 1376 / 680;
+    }
+    .hero__visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      -webkit-mask-image: radial-gradient(ellipse 46% 60% at 60% 56%, #000 50%, transparent 96%);
+              mask-image: radial-gradient(ellipse 46% 60% at 60% 56%, #000 50%, transparent 96%);
+    }
+    .hero__tag {
+      position: absolute;
+      left: 60.5%;
+      top: 51%;
+      display: grid;
+      justify-items: center;
+      transform: translate(-50%, -100%);
+    }
+    .hero__tag span {
+      padding: 4px 12px;
+      color: var(--white);
+      background: var(--blue);
+      border: 1px solid var(--cyan);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      box-shadow: 0 6px 16px rgba(0, 161, 236, .35);
+    }
+    .hero__tag i { width: 1px; height: 14px; background: var(--cyan); }
+
+    /* Intro */
+    .intro__card {
+      position: relative;
+      margin-top: 32px;
+      padding: 34px 44px;
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(6, 39, 72, .08);
+    }
+    .intro__card p { color: var(--muted); font-size: 18px; line-height: 1.75; }
+    .intro__card p + p { margin-top: 14px; }
+
+    /* Section headings */
+    .section { padding: 56px 0; }
+    .section--tint { background: linear-gradient(180deg, #edf6fc 0%, var(--tint) 100%); }
+    .section-heading { max-width: 640px; margin: 0 auto 30px; text-align: center; }
+    .kicker {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h2 {
+      color: var(--navy);
+      font-size: clamp(28px, 4vw, 36px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -.025em;
+    }
+    h3 {
+      margin-bottom: 8px;
+      color: var(--blue);
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -.01em;
+    }
+
+    /* Open Port vs. GV-VPN */
+    .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .route {
+      display: flex;
+      flex-direction: column;
+      padding: 26px 24px 28px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .route__label {
+      align-self: flex-start;
+      margin-bottom: 20px;
+      padding: 4px 12px;
+      color: var(--warn);
+      background: var(--warn-tint);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .route--vpn .route__label { color: var(--blue); background: var(--tint); }
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr 28px 1fr 28px 1fr;
+      align-items: start;
+      margin-bottom: 22px;
+      padding: 18px 8px 14px;
+      background: #f7f9fb;
+      border-radius: 10px;
+    }
+    .route--vpn .flow { background: var(--tint); }
+    .node { display: grid; justify-items: center; gap: 8px; text-align: center; }
+    .node svg { width: 40px; height: 40px; color: var(--navy); }
+    .node span { color: var(--ink); font-size: 12px; font-weight: 600; line-height: 1.3; }
+    .node--warn svg, .node--warn span { color: var(--warn); }
+    .node--key svg, .node--key span { color: var(--blue); }
+    .link { height: 2px; margin-top: 19px; background: var(--line); }
+    .link--open { background: repeating-linear-gradient(90deg, var(--warn) 0 6px, transparent 6px 10px); }
+    .link--vpn { background: var(--cyan); }
+    .route p { color: var(--muted); font-size: 16px; line-height: 1.65; }
+
+    /* Benefits */
+    .benefits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .benefit {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      padding: 26px 24px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .benefit__icon { width: 56px; height: 56px; color: var(--blue); }
+    .benefit__icon svg { width: 100%; height: 100%; }
+    .benefit p { color: var(--muted); font-size: 16px; line-height: 1.65; }
+    .benefit--lead {
+      grid-column: 1 / -1;
+      padding: 30px 32px;
+      background: linear-gradient(135deg, #e1f1fc 0%, #f5fafe 100%);
+      border-color: #c7e3f6;
+    }
+    .benefit--lead h3 { font-size: 22px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding: 0; list-style: none; }
+    .chips li {
+      padding: 5px 12px;
+      color: var(--blue);
+      background: var(--white);
+      border: 1px solid #c7e3f6;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Multi-site */
+    .multisite {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      overflow: hidden;
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: 0 14px 34px rgba(6, 39, 72, .08);
+    }
+    .multisite__copy { padding: 34px 12px 34px 34px; }
+    .multisite__copy .kicker { color: var(--blue); }
+    .multisite__copy h2 { margin-bottom: 14px; font-size: clamp(26px, 3.4vw, 30px); }
+    .multisite__copy p { color: var(--muted); font-size: 16px; line-height: 1.7; }
+    .multisite__visual { padding: 26px 26px 26px 12px; }
+    .sites { display: grid; justify-items: center; }
+    .cloud {
+      display: grid;
+      justify-items: center;
+      gap: 2px;
+      padding: 12px 20px;
+      color: var(--white);
+      background: var(--blue);
+      border-radius: 14px;
+      box-shadow: 0 8px 18px rgba(0, 80, 153, .25);
+    }
+    .cloud svg { width: 34px; height: 24px; }
+    .cloud strong { font-size: 14px; font-weight: 700; }
+    .sites__lines { width: 100%; height: 34px; color: var(--cyan); }
+    .sites__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; }
+    .site {
+      display: grid;
+      justify-items: center;
+      gap: 6px;
+      padding: 14px 6px 12px;
+      background: var(--tint);
+      border: 1px solid #c7e3f6;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .site svg { width: 34px; height: 34px; color: var(--navy); }
+    .site strong { color: var(--blue); font-size: 13px; font-weight: 700; }
+    .site span { color: var(--muted); font-size: 12px; line-height: 1.3; }
+
+    /* License + CTA */
+    .cta {
+      padding: 60px 0 64px;
+      color: var(--white);
+      text-align: center;
+      background:
+        radial-gradient(520px 260px at 50% 0%, rgba(0, 161, 236, .35), transparent 70%),
+        var(--navy);
+      border-top: 6px solid var(--cyan);
+    }
+    /* 10 free hosts + add licenses */
+    .hosts {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: center;
+      justify-items: center;
+      align-items: center;
+      gap: 12px 24px;
+      margin: 0 auto 30px;
+    }
+    .hosts__grid { display: grid; grid-template-columns: repeat(10, 40px); gap: 14px; }
+    .hosts__grid svg { width: 40px; height: 34px; color: var(--cyan); }
+    .hosts__plus {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      color: var(--white);
+      border: 2px dashed rgba(255, 255, 255, .7);
+      border-radius: 50%;
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1;
+    }
+    .hosts__label { color: var(--cyan); font-size: 15px; font-weight: 600; }
+    .hosts__label--add { color: var(--cyan-soft); }
+    .cta h2 { margin-bottom: 30px; color: var(--white); }
+    .cta p { max-width: 560px; text-wrap: balance; margin: 0 auto 30px; color: #c9d7e6; font-size: 17px; line-height: 1.65; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 54px;
+      padding: 12px 14px 12px 30px;
+      color: var(--white);
+      background: linear-gradient(90deg, var(--blue), #0a74c9);
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(0, 161, 236, .3);
+    }
+    .button__arrow {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border: 1.5px solid rgba(255, 255, 255, .85);
+      border-radius: 50%;
+    }
+    .button:hover, .button:focus-visible { background: linear-gradient(90deg, #0a5fb0, #1585dc); }
+
+    @media (max-width: 639px) {
+      .shell { width: min(calc(100% - 32px), 760px); }
+      .brand-logo { width: 132px; }
+      .hero { padding-top: 40px; }
+      h1 { font-size: 34px; }
+      .hero__lead { font-size: 16px; }
+      .eyebrow { border-radius: 14px; }
+      .hero__visual { width: 160%; margin: -10px 0 0 -58%; }
+      .intro__card { padding: 26px 22px; }
+      .intro__card p { font-size: 16px; }
+      .section { padding: 40px 0; }
+      .section-heading { margin-bottom: 24px; text-align: left; }
+      .compare, .benefits, .multisite { grid-template-columns: 1fr; }
+      .benefit { grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 22px 20px; }
+      .benefit--lead { padding: 24px 20px; }
+      .benefit__icon { width: 44px; height: 44px; }
+      .multisite__copy { padding: 26px 22px 4px; }
+      .multisite__visual { padding: 18px 18px 24px; }
+      .cta { padding: 44px 0 48px; }
+      .hosts { gap: 12px 16px; }
+      .hosts__grid { grid-template-columns: repeat(5, 32px); gap: 12px 10px; }
+      .hosts__grid svg { width: 32px; height: 28px; }
+      .hosts__plus { width: 42px; height: 42px; font-size: 22px; }
+      .cta p { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="brand-bar">
+    <div class="shell">
+      <a href="https://www.geovision.com.tw" aria-label="GeoVision home page"><img class="brand-logo" src="assets/geovision-logo.png" alt="GeoVision" width="452" height="110"></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="nw">GV-VPN</span> · A Private Network for a Safer Connection</p>
+          <h1>Open Ports Are Convenient. <em>But You Know They're a Risk.</em></h1>
+          <p class="hero__lead">If you work with GeoVision systems, <span class="nw">GV-VPN</span> gives you another way to connect, <strong>without leaving the VMS open to the internet</strong>.</p>
+        </div>
+        <figure class="hero__visual">
+          <img src="assets/hero-gv-vpn.jpg" alt="Illustration of a laptop connecting through a protected private network to a server and security cameras" width="1376" height="768">
+          <div class="hero__tag" aria-hidden="true"><span>GV-VPN</span><i></i></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="intro">
+      <div class="shell">
+        <div class="intro__card">
+          <p>For surveillance, opening a port to view video feels like the natural thing to do. The problem is, it leaves your VMS <span class="hl">out in the open on the internet</span>.</p>
+          <p>If you work with GeoVision and you've been looking for a VPN, you don't have to look far. We already have one, <span class="hl">built for GeoVision devices</span>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="compare-title">
+      <div class="shell">
+        <header class="section-heading">
+          <span class="kicker">The Difference</span>
+          <h2 id="compare-title">Open Port vs. <span class="nw">GV-VPN</span></h2>
+        </header>
+        <div class="compare">
+          <article class="route">
+            <span class="route__label">Open Port</span>
+            <div class="flow" aria-hidden="true">
+              <div class="node"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="15"/><path d="M5 20h30M20 5c5 5 5 25 0 30M20 5c-5 5-5 25 0 30"/></svg><span>Internet</span></div>
+              <i class="link link--open"></i>
+              <div class="node node--warn"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="18" width="22" height="16" rx="3"/><path d="M14 18v-5a6 6 0 0 1 11.5-2.4"/><path d="M20 24v4"/></svg><span>Open Port</span></div>
+              <i class="link link--open"></i>
+              <div class="node"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="30" height="20" rx="2"/><path d="M15 34h10M20 28v6"/><path d="M11 14h8M11 19h12" opacity=".45"/></svg><span>VMS</span></div>
+            </div>
+            <p>Other people on the internet can find that port and <span class="hl" style="color: var(--warn)">try to get in</span>.</p>
+          </article>
+          <article class="route route--vpn">
+            <span class="route__label"><span class="nw">GV-VPN</span></span>
+            <div class="flow" aria-hidden="true">
+              <div class="node"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="24" height="16" rx="2"/><path d="M4 31h32l-3-6H7z"/></svg><span>Remote User</span></div>
+              <i class="link link--vpn"></i>
+              <div class="node node--key"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5l12 5v8c0 8-5 14-12 17C13 32 8 26 8 18v-8z"/><rect x="15" y="18" width="10" height="8" rx="1.5"/><path d="M17 18v-2a3 3 0 0 1 6 0v2"/></svg><span>Private Network</span></div>
+              <i class="link link--vpn"></i>
+              <div class="node"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="30" height="20" rx="2"/><path d="M15 34h10M20 28v6"/><path d="M11 14h8M11 19h12" opacity=".45"/></svg><span>VMS</span></div>
+            </div>
+            <p>Remote users sign in to a private network first, so the VMS <span class="hl">isn't sitting open on the internet</span>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="benefits-title">
+      <div class="shell">
+        <header class="section-heading">
+          <h2 id="benefits-title">What Changes with <span class="nw">GV-VPN</span></h2>
+        </header>
+        <div class="benefits">
+          <article class="benefit benefit--lead">
+            <span class="benefit__icon" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="13"/><path d="M34 34l12 12"/><path d="M18 24l4 4 8-8" opacity=".55"/></svg></span>
+            <div>
+              <h3>No Need to Search Around</h3>
+              <p><span class="nw">GV-VPN</span> is <span class="hl">made for GeoVision</span>. It works with <span class="nw">GV-VMS</span>, <span class="nw">GV-Central</span> Monitoring Suite, selected standalone NVRs, and <span class="nw">GV-Mobile</span> apps, so your customers keep viewing video the way they do today.</p>            </div>
+          </article>
+          <article class="benefit">
+            <span class="benefit__icon" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="44" height="28" rx="3"/><path d="M24 21l9 5-9 5z"/><path d="M14 47h28" opacity=".45"/><path d="M10 6h10M26 6h20" opacity=".45"/></svg></span>
+            <div>
+              <h3>Smoother Live View</h3>
+              <p>Video travels <span class="hl">directly between your devices</span> instead of going through a central server, so live view responds faster.</p>
+            </div>
+          </article>
+          <article class="benefit">
+            <span class="benefit__icon" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="28" r="9"/><path d="M27 28h23M42 28v7M48 28v5"/><circle cx="18" cy="28" r="3" opacity=".55"/></svg></span>
+            <div>
+              <h3>Harder for Outsiders to Get In</h3>
+              <p>Each device has <span class="hl">its own key</span>, and everything sent between devices is encrypted.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="multisite-title">
+      <div class="shell">
+        <article class="multisite">
+          <div class="multisite__copy">
+            <span class="kicker">For Multi-Site Setups</span>
+            <h2 id="multisite-title">More Sites, Less Router Work</h2>
+            <p>Setting up port forwarding at each site takes a lot of steps, and when something changes, you go through them all over again. With <span class="nw">GV-VPN</span>, each site joins <span class="hl">one VPN in <span class="nw">GV-Cloud</span></span>, so there's less to set up and less to redo.</p>
+          </div>
+          <figure class="multisite__visual" aria-label="Diagram: three customer sites, each joining its own VPN managed in GV-Cloud">
+            <div class="sites">
+              <div class="cloud">
+                <svg viewBox="0 0 34 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21h17a6 6 0 0 0 0-12 9 9 0 0 0-17 2 5 5 0 0 0 0 10z"/></svg>
+                <strong><span class="nw">GV-Cloud</span></strong>
+              </div>
+              <svg class="sites__lines" viewBox="0 0 300 34" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5" aria-hidden="true"><path d="M150 0v34M150 12H50v22M150 12h100v22" vector-effect="non-scaling-stroke"/></svg>
+              <div class="sites__row">
+                <div class="site"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="26" height="17" rx="2"/><path d="M13 29h8M17 23v6"/></svg><strong>Site A</strong><span>VPN 1</span></div>
+                <div class="site"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="26" height="17" rx="2"/><path d="M13 29h8M17 23v6"/></svg><strong>Site B</strong><span>VPN 2</span></div>
+                <div class="site"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="26" height="17" rx="2"/><path d="M13 29h8M17 23v6"/></svg><strong>Site C</strong><span>VPN 3</span></div>
+              </div>
+            </div>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="license-title">
+      <div class="shell">
+        <span class="kicker"><span class="nw">GV-VPN</span> License</span>
+        <h2 id="license-title">Start with 10 Hosts, Free</h2>
+        <div class="hosts" aria-hidden="true">
+          <div class="hosts__grid">
+              <svg viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="36" height="22" rx="2.5"/><path d="M20 24v6M12 31h16"/></svg>
+              <svg viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="36" height="22" rx="2.5"/><path d="M20 24v6M12 31h16"/></svg>
+              <svg viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="36" height="22" rx="2.5"/><path d="M20 24v6M12 31h16"/></svg>
+              <svg viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="36" height="22" rx="2.5"/><path d="M20 24v6M12 31h16"/></svg>
+              <svg viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="36" height="22" rx="2.5"/><path d="M20 24v6M12 31h16"/></svg>
+              <svg viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="36" height="22" rx="2.5"/><path d="M20 24v6M12 31h16"/></svg>
+              <svg viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="36" height="22" rx="2.5"/><path d="M20 24v6M12 31h16"/></svg>
+              <svg viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="36" height="22" rx="2.5"/><path d="M20 24v6M12 31h16"/></svg>
+              <svg viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="36" height="22" rx="2.5"/><path d="M20 24v6M12 31h16"/></svg>
+              <svg viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="36" height="22" rx="2.5"/><path d="M20 24v6M12 31h16"/></svg>
+            </div>
+          <span class="hosts__plus">+</span>
+          <span class="hosts__label">10 hosts free</span>
+          <span class="hosts__label hosts__label--add">+ licenses</span>
+        </div>
+        <p>Start with 10 hosts for free. Need more? You can add licenses for more hosts.</p>
+        <a class="button" href="https://www.geovision.com.tw/download/product/GV-VPN"><span>Learn More About <span class="nw">GV-VPN</span></span>
+          <span class="button__arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2l5 5-5 5"/></svg></span>
+        </a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
