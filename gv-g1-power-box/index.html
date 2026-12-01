@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GV-G1 Power Box | Designed for Organized Outdoor Installs</title>
-  <meta name="description" content="Keep power, network, and cameras together on one pole. Cameras and speakers mount on the outside, while your power and network gear sits neatly on quick-release panels inside.">
+  <meta name="description" content="Keep power, network, and cameras together on one pole. Mount compatible cameras and speakers using the pre-drilled holes, and organize your power and network gear on quick-release panels inside.">
   <meta property="og:title" content="Designed for Organized Outdoor Installs.">
   <meta property="og:description" content="Keep power, network, and cameras together on one pole.">
   <meta property="og:image" content="assets/gv-g1-with-speaker.png">
@@ -214,6 +214,11 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
+    /* Keep the standalone cards full-width without changing reading order. */
+    .feature-grid > .feature:first-child,
+    .feature-grid > .feature:last-child {
+      grid-column: 1 / -1;
+    }
     .feature {
       display: grid;
       grid-template-columns: 56px minmax(0, 1fr);
@@ -372,7 +377,7 @@
         <div class="hero__copy">
           <p class="eyebrow">GV-G1 Power Box · Outdoor Pole-Mount Enclosure</p>
           <h1>Designed for <em>Organized</em> Outdoor Installs.</h1>
-          <p class="hero__lead">Keep <strong>power, network, and cameras together on one pole</strong>. Cameras and speakers mount on the outside, while your power and network gear sits neatly on quick-release panels inside. Ready for rain, dust, and seaside sites.</p>
+          <p class="hero__lead">Keep <strong>power, network, and cameras together on one pole</strong>. Mount compatible cameras and speakers using the pre-drilled holes, and organize your power and network gear on quick-release panels inside.</p>
         </div>
         <figure class="scene hero__scene">
           <img class="scene__photo" src="assets/parking-lot-deployment.jpg" alt="GV-G1 Power Box mounted on a light pole in a parking lot, with two dome cameras and a network horn speaker" width="1050" height="784">
@@ -389,7 +394,7 @@
     <section class="intro">
       <div class="shell">
         <div class="intro__card">
-          <p>With a generic junction box, installers often <span class="hl">drill their own holes</span> for cameras and brackets. That adds time on site and can put the box's <span class="hl">waterproof seal at risk</span>. The GV-G1 Power Box was designed with those problems in mind, from its materials to the way it mounts.</p>
+          <p>With a standard junction box, you may need to drill your own mounting holes. That takes extra time and can affect the box’s water resistance.</p>
         </div>
       </div>
     </section>
@@ -397,24 +402,15 @@
     <section class="section" aria-labelledby="features-title">
       <div class="shell">
         <header class="section-heading">
-          <h2 id="features-title">Spend Less Time on Site and Keep Your Gear Protected</h2>
-          <p>Instead of building outdoor protection on site, you can put your switches, routers, and cables in one sealed, organized box made for outdoor use.</p>
+          <h2 id="features-title">What Makes the GV-G1 Easier to Install?</h2>
         </header>
 
         <div class="feature-grid">
           <article class="feature">
-            <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="7" width="30" height="42" rx="3"/><path d="M13 15h30M13 41h30"/><circle cx="19" cy="11" r="1"/><circle cx="37" cy="11" r="1"/><circle cx="19" cy="45" r="1"/><circle cx="37" cy="45" r="1"/><path d="M22 24l12 8M34 24l-12 8" opacity=".45"/></svg></span>
-            <div>
-              <h3>Full SUS430 Stainless Steel</h3>
-              <p>It can hold several cameras and speakers <span class="hl">without bending</span>, and it stands up well to rust, even near the sea.</p>
-            </div>
-          </article>
-
-          <article class="feature">
             <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="38" height="38" rx="4"/><circle cx="18" cy="18" r="3"/><circle cx="38" cy="18" r="3"/><circle cx="18" cy="38" r="3"/><circle cx="38" cy="38" r="3"/><circle cx="28" cy="28" r="6" opacity=".45"/></svg></span>
             <div>
-              <h3>Pre-Drilled for GeoVision Devices</h3>
-              <p><span class="hl">Holes are already in place</span> for supported GeoVision cameras, speakers, and brackets, so you'll spend less time drilling on site.</p>
+              <h3>Pre-Drilled Mounting Holes</h3>
+              <p>The holes are already there for supported GeoVision cameras, speakers, and brackets.</p>
             </div>
           </article>
 
@@ -422,7 +418,7 @@
             <div class="showcase__copy">
               <span class="showcase__icon" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="6" width="36" height="44" rx="3"/><path d="M16 14h24v8H16zM16 30h24M16 40h24"/><path d="M20 18h2M26 18h2M32 18h2" opacity=".45"/></svg></span>
               <h3>Room for Your Power and Network Gear</h3>
-              <p>You can mount breakers, PoE switches, routers, and GV-Cloud Bridge units on the <span class="hl">quick-release panels and DIN rail</span> inside.</p>
+              <p>Use the quick-release panels and DIN rail to mount gear like breakers, PoE switches, and routers inside the box.</p>
             </div>
             <figure class="showcase__visual">
               <img src="assets/gv-g1-open-interior.png" srcset="assets/gv-g1-open-interior-200.png 200w, assets/gv-g1-open-interior.png 400w" sizes="(max-width: 639px) 280px, 330px" alt="Open GV-G1 Power Box showing quick-release panels and DIN rail" width="400" height="400" loading="lazy">
@@ -430,10 +426,18 @@
           </article>
 
           <article class="feature">
+            <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="7" width="30" height="42" rx="3"/><path d="M13 15h30M13 41h30"/><circle cx="19" cy="11" r="1"/><circle cx="37" cy="11" r="1"/><circle cx="19" cy="45" r="1"/><circle cx="37" cy="45" r="1"/><path d="M22 24l12 8M34 24l-12 8" opacity=".45"/></svg></span>
+            <div>
+              <h3>SUS430 Stainless Steel</h3>
+              <p>The box is made of SUS430 stainless steel and built for outdoor use.</p>
+            </div>
+          </article>
+
+          <article class="feature">
             <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M28 7c-6 9-11 15-11 22a11 11 0 0 0 22 0c0-7-5-13-11-22Z"/><path d="M23 31a5 5 0 0 0 5 5" opacity=".45"/><path d="M8 46h40" opacity=".45"/></svg></span>
             <div>
-              <h3>Sealing Parts in the Box</h3>
-              <p>Waterproof conduit fittings and cable glands <span class="hl">come in the box</span>, so you don't need to order them separately.</p>
+              <h3>Cable Fittings Included</h3>
+              <p>Waterproof conduit fittings and cable glands come with the box.</p>
             </div>
           </article>
 
@@ -441,7 +445,7 @@
             <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M38 4v48"/><rect x="12" y="14" width="20" height="26" rx="2"/><path d="M32 20h6M32 34h6"/><path d="M41 18c2 1 2 3 0 4M41 32c2 1 2 3 0 4" opacity=".45"/></svg></span>
             <div>
               <h3>Pole-Mount Kit Included</h3>
-              <p><span class="hl">Clamps and stainless steel cable ties</span> come with the box, so you're ready to mount it on a pole.</p>
+              <p>The kit comes with clamps and stainless steel cable ties to secure the box to the pole.</p>
             </div>
           </article>
         </div>
@@ -452,7 +456,7 @@
       <div class="shell">
         <header class="section-heading">
           <h2 id="setups-title">See How It Looks on the Pole</h2>
-          <p>Here are two common setups, depending on what the site needs.</p>
+          <p>Here are two example setups: one with a speaker and one with a PTZ camera.</p>
         </header>
         <div class="setup-grid">
           <article class="setup setup--speaker">
@@ -465,7 +469,7 @@
             <div class="setup__copy">
               <span class="setup__tag">Setup 1</span>
               <h3>Cameras and a Speaker</h3>
-              <p>Dome cameras mount on both sides, with a network horn speaker below. This setup works well for <span class="hl">parking lots and perimeters</span>.</p>
+              <p>Mount a dome camera on each side and a network horn speaker below. Use this setup for parking lots or perimeters where you need to make announcements.</p>
             </div>
           </article>
           <article class="setup setup--ptz">
@@ -478,7 +482,7 @@
             <div class="setup__copy">
               <span class="setup__tag">Setup 2</span>
               <h3>Cameras and a PTZ</h3>
-              <p>Dome cameras mount on both sides, with a PTZ speed dome below. This setup works well for <span class="hl">intersections and roadsides</span>.</p>
+              <p>Mount a dome camera on each side and a PTZ speed dome below. Use this setup at intersections or along roads where you need to pan, tilt, or zoom.</p>
             </div>
           </article>
         </div>
@@ -487,8 +491,8 @@
 
     <section class="cta">
       <div class="shell">
-        <h2>Find Out Which GeoVision Devices Fit</h2>
-        <p>The product page has the full list of supported cameras, speakers, and mounting brackets, along with detailed dimensions.</p>
+        <h2>See Which Devices Fit</h2>
+        <p>Check which GeoVision cameras and speakers fit, which brackets you’ll need, and how much space the box takes up.</p>
         <a class="button" href="https://www.geovision.com.tw/product/GV-G1%20Power%20Box">View Compatibility List
           <span class="button__arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2l5 5-5 5"/></svg></span>
         </a>
